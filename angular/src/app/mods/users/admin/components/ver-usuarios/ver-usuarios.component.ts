@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -24,6 +24,7 @@ interface AdministradorInterface {
   standalone: true,
   imports: [TranslateModule],
   templateUrl: './ver-usuarios.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ver-usuarios.component.scss'
 })
 export class VerUsuariosComponent implements OnInit{

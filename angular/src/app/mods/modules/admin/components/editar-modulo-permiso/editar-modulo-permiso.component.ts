@@ -1,5 +1,5 @@
 
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
@@ -26,6 +26,7 @@ interface PermisoInterface {
   standalone: true,
   imports: [TranslateModule, FormsModule],
   templateUrl: './editar-modulo-permiso.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './editar-modulo-permiso.component.scss'
 })
 export class EditarModuloPermisoComponent implements OnInit{

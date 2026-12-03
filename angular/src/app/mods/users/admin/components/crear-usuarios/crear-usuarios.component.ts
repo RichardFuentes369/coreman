@@ -1,5 +1,5 @@
 
-import { Component, ViewChild } from '@angular/core';
+import { Component, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { debounceTime, map } from 'rxjs/operators';
@@ -18,6 +18,7 @@ import { STORAGE_KEY_PROFILE } from '@const/app.const';
   standalone: true,
   imports: [TranslateModule, FormsModule],
   templateUrl: './crear-usuarios.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './crear-usuarios.component.scss'
 })
 

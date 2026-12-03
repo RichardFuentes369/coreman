@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input, ViewChild, ViewContainerRef, ComponentFactoryResolver, OnInit, Output, EventEmitter, ElementRef, AfterViewInit, HostListener } from '@angular/core';
+import { Component, Input, ViewChild, ViewContainerRef, OnInit, Output, EventEmitter, ElementRef, AfterViewInit, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
 import { ListaComponentes } from '@mod/lista-componentes'
@@ -13,6 +13,7 @@ import { ActivatedRoute, Router } from '@angular/router';
     TranslateModule,
   ],
   templateUrl: './search.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './search.component.scss'
 })
 export class SearchComponent implements OnInit{
@@ -21,7 +22,6 @@ export class SearchComponent implements OnInit{
   constructor(
     private router: Router,
     private route: ActivatedRoute,
-    private resolver: ComponentFactoryResolver,
     private translate: TranslateService
   ) {}
 
@@ -62,11 +62,10 @@ export class SearchComponent implements OnInit{
     let componente = await this.listaDeComponentes.obtenerComponentePorNombre(this.componente);
     
     if(componente){
-      const factory = await this.resolver.resolveComponentFactory(componente.componente);
       this.clickeado = !this.clickeado
       if(this.clickeado == true){
         this.contenedorDinamico.clear()
-        this.contenedorDinamico.createComponent(factory);
+        this.contenedorDinamico.createComponent(componente.componente);
         this.isFilterVisible = true
       }else{
         this.filtroItem.emit()

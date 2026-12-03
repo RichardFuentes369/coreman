@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { STORAGE_KEY_ADMIN_AUTH, STORAGE_KEY_TOKEN_ADMIN } from '@const/app.const';
 import { AuthService } from '@guard/service/auth.service';
@@ -10,6 +10,7 @@ import { PermisosService } from '@service/globales/permisos/permisos.service';
   standalone: true,
   imports: [TranslateModule],
   templateUrl: './profile.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './profile.component.scss',
 })
 export class MeAdminPageProfileComponent {

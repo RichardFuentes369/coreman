@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, SimpleChanges, ViewChild, AfterViewInit, ChangeDetectorRef, HostListener } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, SimpleChanges, ViewChild, AfterViewInit, ChangeDetectorRef, HostListener, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '@environment/environment';
 import { DataTableDirective, DataTablesModule } from 'angular-datatables';
@@ -23,6 +23,7 @@ let haySeleccionados: any[] = [];
     FormsModule
   ],
   templateUrl: './tablecrud.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './tablecrud.component.scss',
 })
 export class TablecrudComponent implements OnInit, OnDestroy, AfterViewInit {

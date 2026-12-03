@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { AuthService } from '@guard/service/auth.service';
 import { ModulosService } from '@mod/modules/admin/service/modulos.service';
@@ -19,6 +19,7 @@ import { MOD_USER_PAGE_ADMIN } from '@mod/users/const/users.const';
     CommonModule
   ],
   templateUrl: './asignar-permisos.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './asignar-permisos.component.scss'
 })
 export class AsignarPermisosComponent implements OnInit{

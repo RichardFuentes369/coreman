@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, Input, OnInit, Renderer2 } from '@angular/core';
+import { Component, ElementRef, Input, OnInit, Renderer2, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { DataTablesModule } from 'angular-datatables';
 import { Config } from 'datatables.net';
@@ -14,6 +14,7 @@ import { Subject } from 'rxjs';
     TranslateModule,
   ],
   templateUrl: './tablecrud.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './tablecrud.component.scss',
 })
 export class TablecrudCustomComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import * as themeData from '../../../../../custom/custom.json';
 import { CookieService } from 'ngx-cookie-service';
 
@@ -6,6 +6,7 @@ import { CookieService } from 'ngx-cookie-service';
   selector: 'app-globales-colormode',
   standalone: true,
   templateUrl: './colormode.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './colormode.component.scss'
 })
 export class ColormodeComponent implements OnInit {

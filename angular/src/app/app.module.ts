@@ -1,5 +1,5 @@
 import { NgModule } from '@angular/core';
-import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
+import { BrowserModule, provideClientHydration, withNoIncrementalHydration } from '@angular/platform-browser';
 
 // Paquete para peticiones http
 import { HttpClient, HttpClientModule, provideHttpClient, withFetch, withInterceptors } from '@angular/common/http';
@@ -89,7 +89,7 @@ export function createTranslateLoader(http: HttpClient) {
   providers: [
     provideHttpClient(withFetch(), withInterceptors([authInterceptor])),
     provideCharts(withDefaultRegisterables()),
-    provideClientHydration() // Si lo estás usando
+    provideClientHydration(withNoIncrementalHydration()) // Si lo estás usando
   ],
   bootstrap: [AppComponent]
 })

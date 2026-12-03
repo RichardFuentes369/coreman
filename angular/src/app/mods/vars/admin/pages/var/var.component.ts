@@ -1,4 +1,4 @@
-import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { KpicardComponent } from '@component/globales/kpicard/kpicard.component';
 import { LoadingComponent } from '@component/globales/loading/loading.component';
@@ -26,6 +26,7 @@ import Swal from 'sweetalert2';
     KpicardComponent,
   ],
   templateUrl: './var.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './var.component.scss',
 })
 export class VarComponent implements OnInit, OnDestroy {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MenuCustomComponent } from '../../components/menu/menu.component';
 import { KpicardCustomComponent } from '../../components/kpicard/kpicard.component';
@@ -24,6 +24,7 @@ import Swal from 'sweetalert2';
     TitlePageCustomComponent
   ],
   templateUrl: './index.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './index.component.scss',
 })
 export class IndexComponent implements OnInit {

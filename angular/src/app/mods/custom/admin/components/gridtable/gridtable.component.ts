@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, Output, Renderer2 } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, Output, Renderer2, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { GridcrudCustomComponent } from './components/gridcrud/gridcrud.component';
@@ -9,6 +9,7 @@ import { TablecrudCustomComponent } from './components/tablecrud/tablecrud.compo
   standalone: true,
   imports: [TranslateModule, FormsModule, GridcrudCustomComponent, TablecrudCustomComponent],
   templateUrl: './gridtable.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './gridtable.component.scss',
 })
 export class GridtableCustomComponent {

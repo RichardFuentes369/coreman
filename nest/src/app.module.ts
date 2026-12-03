@@ -31,8 +31,8 @@ import {
     I18nModule.forRoot({
       fallbackLanguage: process.env.FALLBACK_LANG,
       loaderOptions: {
-        path: path.join(__dirname, 'assets/i18n/'),
-        watch: false,
+        path: path.join(process.cwd(), 'dist/src/assets/i18n/'),
+        watch: true,
       },
       resolvers: [
         new QueryResolver(['lang']),

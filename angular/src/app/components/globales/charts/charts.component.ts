@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { ChartData, ChartOptions, ChartType } from 'chart.js';
 import { BaseChartDirective } from 'ng2-charts';
 
@@ -8,6 +8,7 @@ import { BaseChartDirective } from 'ng2-charts';
   standalone: true,
   imports: [CommonModule, BaseChartDirective],
   templateUrl: './charts.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './charts.component.scss',
 })
 export class ChartsComponent {

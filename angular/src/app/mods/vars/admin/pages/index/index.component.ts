@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { RouterLink } from '@angular/router';
 
@@ -20,6 +20,7 @@ import { MOD_VAR_PAGE_JSON, MOD_VAR_PAGE_VARS } from '@mod/vars/const/vars.const
     TranslateModule
   ],
   templateUrl: './index.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './index.component.scss',
 })
 export class IndexComponent implements OnInit {

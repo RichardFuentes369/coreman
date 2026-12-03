@@ -1,4 +1,4 @@
-import { Component, EventEmitter, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
 import { TranslateModule, TranslateService } from '@ngx-translate/core'
@@ -13,6 +13,7 @@ import { CookieService } from 'ngx-cookie-service';
     TranslateModule,
   ],
   templateUrl: './idioma.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './idioma.component.scss'
 })
 export class IdiomaComponent implements OnInit{

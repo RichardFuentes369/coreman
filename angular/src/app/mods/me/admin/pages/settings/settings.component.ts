@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { EditarUsuarioComponent } from '../../components/editar-usuario/editar-usuario.component';
 @Component({
@@ -6,6 +6,7 @@ import { EditarUsuarioComponent } from '../../components/editar-usuario/editar-u
   standalone: true,
   imports: [TranslateModule, EditarUsuarioComponent],
   templateUrl: './settings.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './settings.component.scss',
 })
 export class MeAdminPageSettingsComponent {

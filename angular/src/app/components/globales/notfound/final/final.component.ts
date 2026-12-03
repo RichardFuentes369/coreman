@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { _PAGE_FINAL_PROFILE } from '@const/app.const';
 import { TranslateModule } from '@ngx-translate/core';
@@ -11,6 +11,7 @@ import { TranslateModule } from '@ngx-translate/core';
     TranslateModule
   ],
   templateUrl: './final.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './final.component.scss',
 })
 export class FinalNotFoundComponent {

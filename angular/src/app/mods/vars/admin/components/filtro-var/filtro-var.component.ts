@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -7,6 +7,7 @@ import { TranslateModule } from '@ngx-translate/core';
   standalone: true,
   imports: [TranslateModule, FormsModule],
   templateUrl: './filtro-var.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './filtro-var.component.scss',
 })
 export class FiltroVarComponent implements OnInit {

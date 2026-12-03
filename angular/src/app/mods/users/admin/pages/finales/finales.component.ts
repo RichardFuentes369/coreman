@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
@@ -32,6 +32,7 @@ import { HttpParams } from '@angular/common/http';
     KpicardComponent,
   ],
   templateUrl: './finales.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './finales.component.scss'
 })
 export class FinalesComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { debounceTime, map, filter } from 'rxjs/operators';
@@ -20,6 +20,7 @@ import { JsonService } from '../../pages/json/service/json.service';
   standalone: true,
   imports: [TranslateModule, FormsModule],
   templateUrl: './crear-var.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './crear-var.component.scss'
 })
 

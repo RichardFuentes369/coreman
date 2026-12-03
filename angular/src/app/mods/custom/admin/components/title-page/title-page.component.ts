@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, Renderer2 } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnDestroy, OnInit, Output, Renderer2, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -12,6 +12,7 @@ import { TranslateModule } from '@ngx-translate/core';
     FormsModule,
   ],
   templateUrl: './title-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './title-page.component.scss',
 })
 export class TitlePageCustomComponent implements OnInit, OnDestroy {

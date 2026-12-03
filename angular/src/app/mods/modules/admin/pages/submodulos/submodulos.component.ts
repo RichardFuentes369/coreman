@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 // import { TablecrudComponent } from '@component/globales/tablecrud/tablecrud.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -25,6 +25,7 @@ import { GridcrudComponent } from '@component/globales/gridcrud/gridcrud.compone
     ModalBoostrapComponent,
   ],
   templateUrl: './submodulos.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './submodulos.component.scss'
 })
 export class SubmodulosComponent implements OnInit {

@@ -309,11 +309,16 @@ export class ModulosService {
         'status': 200,
       }
     } catch (error) {
+      const err = error as {
+        message?: string;
+        response?: { error?: string; message?: string };
+      };
+
       return {
-        'title': error.response.message,
-        'message': error.response.error,
-        'status': 404,
-      }
+        title: err.response?.error ?? err.response?.message,
+        text: err.response?.error,
+        message: err.response?.message ?? err.message,
+      };
     }
   }
 

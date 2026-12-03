@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 // import { TablecrudComponent } from '@component/globales/tablecrud/tablecrud.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -26,6 +26,7 @@ import { TablecrudComponent } from '@component/globales/tablecrud/tablecrud.comp
     ModalBoostrapComponent,
   ],
   templateUrl: './permisos.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './permisos.component.scss'
 })
 export class PermisosComponent implements OnInit {

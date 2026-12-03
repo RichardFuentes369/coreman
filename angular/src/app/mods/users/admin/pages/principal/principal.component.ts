@@ -1,4 +1,4 @@
-import { Component, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
+import { Component, HostListener, OnDestroy, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { trigger, transition, style, animate } from '@angular/animations';
 
@@ -39,6 +39,7 @@ import { CommonModule } from '@angular/common';
     ReportePermisosComponent
   ],
   templateUrl: './principal.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './principal.component.scss'
 })
 export class PrincipalComponent implements OnInit, OnDestroy {

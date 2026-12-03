@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ComponentFactoryResolver, EventEmitter, HostListener, Input, Output, ViewChild, ViewContainerRef } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, Output, ViewChild, ViewContainerRef, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ListaComponentes } from '@mod/lista-componentes';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -12,6 +12,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
     TranslateModule,
   ],
   templateUrl: './report.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './report.component.scss',
 })
 export class ReportComponent {
@@ -20,7 +21,6 @@ export class ReportComponent {
   constructor(
     private router: Router,
     private route: ActivatedRoute,
-    private resolver: ComponentFactoryResolver,
     private translate: TranslateService
   ) {}
 
@@ -51,11 +51,10 @@ export class ReportComponent {
     let componente = await this.listaDeComponentes.obtenerComponentePorNombre(this.componente);
     
     if(componente){
-      const factory = await this.resolver.resolveComponentFactory(componente.componente);
       this.clickeado = !this.clickeado
       if(this.clickeado == true){
         this.contenedorDinamico.clear()
-        const componentRef = this.contenedorDinamico.createComponent(factory);
+        const componentRef = this.contenedorDinamico.createComponent(componente.componente);
         this.isReportVisible = true
       }else{
         this.isReportVisible = false

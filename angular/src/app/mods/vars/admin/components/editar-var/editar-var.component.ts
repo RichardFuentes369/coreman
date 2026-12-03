@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@guard/service/auth.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -24,6 +24,7 @@ interface VarJsonInterface {
   standalone: true,
   imports: [TranslateModule, FormsModule, HighlightModule],
   templateUrl: './editar-var.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './editar-var.component.scss',
 })
 export class EditarVarComponent implements OnInit {

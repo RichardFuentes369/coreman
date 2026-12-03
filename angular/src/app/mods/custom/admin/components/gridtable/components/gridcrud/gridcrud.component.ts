@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, Renderer2 } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, Renderer2, ChangeDetectionStrategy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { FormsModule } from '@angular/forms';
@@ -8,6 +8,7 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [CommonModule, TranslateModule, FormsModule],
   templateUrl: './gridcrud.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './gridcrud.component.scss',
 })
 export class GridcrudCustomComponent implements OnInit {

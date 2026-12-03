@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterModule } from '@angular/router'
 import { TranslateModule, TranslateService } from '@ngx-translate/core'
 
@@ -23,6 +23,7 @@ import { ColormodeComponent } from '@component/globales/colormode/colormode.comp
     RouterModule
   ],
   templateUrl: './final.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './final.component.scss'
 })
 export class FinalComponent {

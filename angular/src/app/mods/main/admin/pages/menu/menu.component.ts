@@ -1,5 +1,5 @@
 import { Router } from '@angular/router'
-import { Component, OnInit, Pipe } from '@angular/core';
+import { Component, OnInit, Pipe, ChangeDetectionStrategy } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { AuthService } from '@guard/service/auth.service';
@@ -26,6 +26,7 @@ import {
     TranslateModule
   ],
   templateUrl: './menu.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './menu.component.scss'
 })
 export class MenuAdminComponent implements OnInit {

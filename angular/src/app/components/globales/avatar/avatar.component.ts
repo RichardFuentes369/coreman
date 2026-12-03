@@ -1,11 +1,12 @@
 
-import { Component, ViewChild, ElementRef } from '@angular/core'; // Importar ViewChild y ElementRef
+import { Component, ViewChild, ElementRef, ChangeDetectionStrategy } from '@angular/core'; // Importar ViewChild y ElementRef
 
 @Component({
   selector: 'app-globales-avatar',
   standalone: true,
   imports: [],
   templateUrl: './avatar.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './avatar.component.scss'
 })
 export class AvatarComponent {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FiltroUsuariosComponent } from '@mod/users/admin/components/filtro/filtro.component';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 
@@ -10,6 +10,7 @@ import { TranslateModule, TranslateService } from '@ngx-translate/core';
     FiltroUsuariosComponent
   ],
   templateUrl: './search.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './search.component.scss',
 })
 export class SearchCustomComponent {

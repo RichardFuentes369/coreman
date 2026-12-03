@@ -1,13 +1,41 @@
 import { NestFactory } from '@nestjs/core';
 import { SwaggerModule, DocumentBuilder } from '@nestjs/swagger';
 import { ValidationPipe } from '@nestjs/common';
-import * as cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
+import * as cookieParserModule from 'cookie-parser';
+
+type ExpressMiddleware = (
+  req: unknown,
+  res: unknown,
+  next: (err?: unknown) => void,
+) => void;
+
+type CookieParserFactory = (options?: unknown) => ExpressMiddleware;
+
+const resolveCookieParser = (): CookieParserFactory | undefined => {
+  const mod = cookieParserModule as unknown as {
+    default?: unknown;
+    cookieParser?: unknown;
+  };
+  if (typeof cookieParserModule === 'function') {
+    return cookieParserModule as unknown as CookieParserFactory;
+  }
+  if (typeof mod.default === 'function') {
+    return mod.default as CookieParserFactory;
+  }
+  if (typeof mod.cookieParser === 'function') {
+    return mod.cookieParser as CookieParserFactory;
+  }
+  return undefined;
+};
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
-  app.use(cookieParser());
+  const cookieParserFactory = resolveCookieParser();
+  if (cookieParserFactory) {
+    app.use(cookieParserFactory());
+  }
 
   app.setGlobalPrefix('api')
   app.useGlobalPipes(
@@ -19,7 +47,7 @@ async function bootstrap() {
         enableImplicitConversion: true
       }
     })
-  )  
+  )
 
   // inicio documentación //
   const config = new DocumentBuilder()

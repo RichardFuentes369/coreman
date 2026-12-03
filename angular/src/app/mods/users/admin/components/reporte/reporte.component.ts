@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 
@@ -7,6 +7,7 @@ import { TranslateModule } from '@ngx-translate/core';
   standalone: true,
   imports: [TranslateModule, FormsModule],
   templateUrl: './reporte.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './reporte.component.scss',
 })
 export class ReporteUsuarioComponent {

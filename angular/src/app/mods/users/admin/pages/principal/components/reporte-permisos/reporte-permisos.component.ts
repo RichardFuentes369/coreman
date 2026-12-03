@@ -1,6 +1,6 @@
 import { CommonModule} from '@angular/common';
 import * as XLSX from 'xlsx';
-import { Component, EventEmitter, inject, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, inject, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ModulosService } from '@mod/modules/admin/service/modulos.service';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -14,6 +14,7 @@ import { PermisosService } from '../../../../../../../services/globales/permisos
     FormsModule,
   ],
   templateUrl: './reporte-permisos.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './reporte-permisos.component.scss',
 })
 export class ReportePermisosComponent implements OnInit{

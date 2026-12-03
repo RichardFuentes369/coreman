@@ -1,5 +1,5 @@
 
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { TranslateModule } from '@ngx-translate/core';
 import { NgxDropzoneModule } from 'ngx-dropzone';
@@ -9,6 +9,7 @@ import { NgxDropzoneModule } from 'ngx-dropzone';
   standalone: true,
   imports: [TranslateModule, FormsModule, NgxDropzoneModule],
   templateUrl: './dropzone.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './dropzone.component.scss'
 })
 export class DropzoneComponent {

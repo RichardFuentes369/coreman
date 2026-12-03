@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, SimpleChanges, ViewChild, AfterViewInit, ChangeDetectorRef } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, Output, SimpleChanges, ViewChild, AfterViewInit, ChangeDetectorRef, ChangeDetectionStrategy } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '@environment/environment';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
@@ -18,6 +18,7 @@ let haySeleccionados: any[] = [];
     LowerCasePipe
   ],
   templateUrl: './gridcrud.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './gridcrud.component.scss',
 })
 export class GridcrudComponent implements OnInit, OnDestroy, AfterViewInit {

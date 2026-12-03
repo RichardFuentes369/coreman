@@ -1,5 +1,5 @@
 
-import { Component, OnInit, ViewChild } from '@angular/core';
+import { Component, OnInit, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Subject } from 'rxjs';
 import { debounceTime, map } from 'rxjs/operators';
@@ -16,6 +16,7 @@ import { ActivatedRoute } from '@angular/router';
   standalone: true,
   imports: [TranslateModule, FormsModule],
   templateUrl: './crear-modulo-permiso.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './crear-modulo-permiso.component.scss'
 })
 export class CrearModuloPermisoComponent implements OnInit{

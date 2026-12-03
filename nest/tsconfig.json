@@ -10,6 +10,7 @@
     "sourceMap": true,
     "outDir": "./dist",
     "baseUrl": "./",
+    "ignoreDeprecations": "6.0",
     "incremental": true,
     "skipLibCheck": true,
     "strictNullChecks": false,
@@ -20,7 +21,7 @@
     "paths": {
       "@module/*": ["./src/mod/*"],
       "@global/*": ["./src/global/*"],
-      "@guard/*": ["./src/guard/*"],
+      "@guard/*": ["./src/guard/*"]
     }
   }
 }

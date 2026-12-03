@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '@guard/service/auth.service';
 import { TranslateModule } from '@ngx-translate/core';
@@ -20,6 +20,7 @@ interface VarJsonInterface {
   standalone: true,
   imports: [TranslateModule, JsonPipe, HighlightModule],
   templateUrl: './ver-var.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ver-var.component.scss',
 })
 export class VerVarComponent implements OnInit {

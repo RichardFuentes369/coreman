@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router, ActivatedRoute } from '@angular/router';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { PrincipalService } from '@mod/users/admin/pages/principal/service/principal.service';
@@ -27,6 +27,7 @@ interface AdministradorInterface {
   standalone: true,
   imports: [TranslateModule, FormsModule],
   templateUrl: './editar-usuario.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './editar-usuario.component.scss'
 })
 export class EditarUsuarioComponent implements OnInit{

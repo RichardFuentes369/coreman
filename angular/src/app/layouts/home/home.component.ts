@@ -1,4 +1,4 @@
-import { Component, OnInit, HostListener, Inject, PLATFORM_ID, ViewChild } from '@angular/core';
+import { Component, OnInit, HostListener, Inject, PLATFORM_ID, ViewChild, ChangeDetectionStrategy } from '@angular/core';
 import { isPlatformBrowser, CommonModule } from '@angular/common';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { IdiomaComponent } from '@component/globales/idioma/idioma.component';
@@ -23,6 +23,7 @@ import { STORAGE_KEY_THEME } from '@const/app.const';
     RouterModule
   ],
   templateUrl: './home.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './home.component.scss'
 })
 export class HomeComponent implements OnInit {

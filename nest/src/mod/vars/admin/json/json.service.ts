@@ -131,12 +131,16 @@ export class JsonService {
       }
 
     } catch (error) {
+      const err = error as {
+        message?: string;
+        response?: { error?: string; message?: string };
+      };
+
       return {
-        'title': error.response.error,
-        'text': error.response.error,
-        'message': error.response.message,
-        'status': 404,
-      }
+        title: err.response?.error ?? err.response?.message,
+        text: err.response?.error,
+        message: err.response?.message ?? err.message,
+      };
     }
   }
 

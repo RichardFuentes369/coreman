@@ -1,8 +1,9 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 @Component({
   selector: 'app-globales-fullscreem',
   templateUrl: './fullscreen.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./fullscreen.component.scss']
 })
 export class FullscreenComponent {

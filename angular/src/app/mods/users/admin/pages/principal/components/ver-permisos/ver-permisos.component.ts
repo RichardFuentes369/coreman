@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { TablecrudComponent } from '@component/globales/tablecrud/tablecrud.component';
 import { TranslateService } from '@ngx-translate/core';
@@ -12,6 +12,7 @@ import { Subscription, timer } from 'rxjs';
     TablecrudComponent
   ],
   templateUrl: './ver-permisos.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './ver-permisos.component.scss',
 })
 export class VerPermisosComponent implements OnInit{
