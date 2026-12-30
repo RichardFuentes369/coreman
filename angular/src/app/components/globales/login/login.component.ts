@@ -19,7 +19,7 @@ import { CommonModule } from '@angular/common';
     FormsModule,
     TranslateModule,
     LoadingComponent
-],
+  ],
   templateUrl: './login.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './login.component.scss'
@@ -28,7 +28,7 @@ export class LoginComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private loginService :LoginServiceService,
+    private loginService: LoginServiceService,
     private tokenStore: TokenStore
   ) { }
 
@@ -45,21 +45,27 @@ export class LoginComponent implements OnInit {
   ngOnInit() {
     this.urlPeticion = this.router.url
     this.isLoginAdmin = this.urlPeticion.split('/').find(e => e == 'admin') ? true : false
-
-    // if(this.isLoginAdmin){
-    //   this.model.email = 'admin1@correo.com'
-    //   this.model.password = 'Qwerty9601'
-    // }else{
-    //   this.model.email = 'final1@gmail.com'
-    //   this.model.password = 'Qwerty9601'
-    // }
   }
 
-  showPassword(){
+  cambiarModoLogin(esAdmin: boolean) {
+    if (this.isLoginAdmin === esAdmin) {
+      return; 
+    }
+
+    this.isLoginAdmin = esAdmin;
+    this.limpiarFormulario();
+  }
+
+  limpiarFormulario() {
+    this.model.email = '';
+    this.model.password = '';
+  }
+
+  showPassword() {
     this.typefield = (this.typefield === "password") ? "text" : "password"
   }
 
-  async ingresar(){
+  async ingresar() {
     this.isPending = true;
     let rol = this.isLoginAdmin == true ? 0 : 1
     let data = {
@@ -69,27 +75,27 @@ export class LoginComponent implements OnInit {
     }
 
     await this.loginService.login(data)
-    .then(response=>{
-      if(rol == 0){
+      .then(response => {
+        if (rol == 0) {
+          this.isPending = false;
+          this.tokenStore.set(response.data.access_token, 'admin');
+          this.router.navigate(['/admin/mod']);
+        } else {
+          this.isPending = false;
+          this.tokenStore.set(response.data.access_token, 'final');
+          this.router.navigate(['/final']);
+        }
+      }).catch(err => {
         this.isPending = false;
-        this.tokenStore.set(response.data.access_token, 'admin');
-        this.router.navigate(['/admin/mod']);
-      }else{
-        this.isPending = false;
-        this.tokenStore.set(response.data.access_token, 'final');
-        this.router.navigate(['/final']);
-      }
-    }).catch(err =>{
-      this.isPending = false;
-      swalert(err.response.data.message, err.response.data.error, 'error')
-    })
+        swalert(err.response.data.message, err.response.data.error, 'error')
+      })
   }
 
-  async nuevoRegistro(){
-    
+  async nuevoRegistro() {
+
   }
 
-  async cambioPassword(){
-    
+  async cambioPassword() {
+
   }
 }
